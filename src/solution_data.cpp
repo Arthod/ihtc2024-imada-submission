@@ -85,6 +85,9 @@ SolutionData SolutionData::random_initial_solution(const Problem& problem, std::
     std::vector<int> patient_operating_theaters(problem.patients.size(), -1);
 
     for (int i = 0; i < problem.patients.size(); i++) {
+        if (problem.patient_allowed_value_idxs_list[i].empty()) {
+            continue;
+        }
         int value_idx = problem.patient_allowed_value_idxs_list[i][random_int(gen, 0, problem.patient_allowed_value_idxs_list[i].size() - 1)];
         const auto& patient_value = problem.patient_values[value_idx];
 
