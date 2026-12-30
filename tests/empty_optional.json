@@ -1,0 +1,20 @@
+{
+  "age_groups": ["infant", "adult", "elderly"],
+  "days": 1,
+  "nurses": [
+    {"id": "n00", "skill_level": 2, "working_shifts": [{"day": 0, "shift": "early", "max_load": 10}]},
+    {"id": "n01", "skill_level": 2, "working_shifts": [{"day": 0, "shift": "late", "max_load": 10}]},
+    {"id": "n02", "skill_level": 2, "working_shifts": [{"day": 0, "shift": "night", "max_load": 10}]}
+  ],
+  "occupants": [],
+  "operating_theaters": [{"id": "t0", "availability": [240]}],
+  "patients": [
+    {"age_group": "infant", "gender": "A", "id": "p00", "incompatible_room_ids": [], "length_of_stay": 1, "mandatory": true, "skill_level_required": [2, 1, 2], "surgeon_id": "s0", "surgery_due_day": 0, "surgery_duration": 90, "surgery_release_day": 0, "workload_produced": [1, 3, 3]},
+    {"age_group": "infant", "gender": "B", "id": "p27", "incompatible_room_ids": [], "length_of_stay": 1, "mandatory": false, "skill_level_required": [1, 1, 1], "surgeon_id": "s0", "surgery_duration": 150, "surgery_release_day": 0, "workload_produced": [2, 2, 3]}
+  ],
+  "rooms": [{"capacity": 3, "id": "r0"}, {"capacity": 2, "id": "r1"}],
+  "shift_types": ["early", "late", "night"],
+  "skill_levels": 3,
+  "surgeons": [{"id": "s0", "max_surgery_time": [120]}],
+  "weights": {"continuity_of_care": 4, "nurse_eccessive_workload": 4, "open_operating_theater": 75, "patient_delay": 10, "room_mixed_age": 5, "room_nurse_skill": 4, "surgeon_transfer": 20, "unscheduled_optional": 110}
+}

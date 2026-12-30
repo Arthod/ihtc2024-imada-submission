@@ -119,6 +119,11 @@ Problem Problem::from_textio(const std::string& filename, std::mt19937& gen) {
             }
         }
 
+        if (patient.mandatory && p.patient_allowed_value_idxs_list[i].empty()) {
+            std::cout << "Mandatory patient " << i << " has no allowed values" << std::endl;
+            exit(1);
+        }
+
         // Optional patients
         if (!patient.mandatory) {
             p.optional_patient_ids.push_back(i);
@@ -147,17 +152,7 @@ Problem Problem::from_textio(const std::string& filename, std::mt19937& gen) {
     }
     std::cout << "Total values: " << total_values << ", Total allowed values: " << total_allowed_values << std::endl;
 
-    // Check for empty patient value lists
     for (int i = 0; i < p.patients.size(); i++) {
-        if (p.patient_allowed_value_idxs_list[i].size() == 0) {
-            if (p.patients[i].mandatory) {
-                std::cout << "Mandatory patient " << i << " has no allowed values" << std::endl;
-                exit(1);
-            } else {
-                std::cout << "Optional patient " << i << " has no allowed values" << std::endl;
-                exit(1);
-            }
-        } else
         if (p.patient_allowed_value_idxs_list[i].size() == 1) {
             if (p.patients[i].mandatory) {
                 std::cout << "Mandatory patient " << i << " has only one allowed value" << std::endl;

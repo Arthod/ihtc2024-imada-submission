@@ -307,8 +307,22 @@ int main(int argc, char **argv) {
         p.weights["nurse_eccessive_workload"]);
     s1.evaluation = s1.get_objective(false);
 
-
-
+    // With no possible admissions and only one nurse per shift, every
+    // generator returns a null move. The initial solution is the only one.
+    if (sd1.patients_scheduled.empty()) {
+        bool fixed_nurses = true;
+        for (const auto& day : p.day_shift_nurse_ids) {
+            for (const auto& nurses : day) {
+                if (nurses.size() != 1) fixed_nurses = false;
+            }
+        }
+        if (fixed_nurses) {
+            sd1.write_to_file(filename_out);
+            std::cout << "Saved to " << filename_out << std::endl;
+            std::cout << (s1.evaluation.values[0] == 0 ? s1.evaluation.values.back() : 999999) << std::endl;
+            return 0;
+        }
+    }
 
     // 2
     std::random_device rd2 = std::random_device();

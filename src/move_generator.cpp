@@ -94,6 +94,9 @@ Iterable<MoveSetPatient> MoveGeneratorSetPatient::random_moves_definitive(Soluti
 
 std::unique_ptr<Move> MoveGeneratorSetPatient::next(Solution& s) {
     int patient_id = s.distr_patient(gen);
+    if (problem.patient_allowed_value_idxs_list[patient_id].empty()) {
+        return nullptr;
+    }
     int patient_value_idx = problem.patient_allowed_value_idxs_list[patient_id][random_int(gen, 0, problem.patient_allowed_value_idxs_list[patient_id].size() - 1)];
     const auto& patient_value = problem.patient_values[patient_value_idx];
 
